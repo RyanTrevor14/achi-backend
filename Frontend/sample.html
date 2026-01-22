@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ACHI | Electronic Press Kit</title>
+<link rel="icon" href="logo.png">
+<style>
+    *{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Georgia, serif;
+}
+
+body{
+  background:#f4f4f4;
+  color:#222;
+}
+
+/* HEADER */
+.top-bar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 25px;
+  background:linear-gradient(to right, purple, #3e0772);
+}
+
+.logo{
+  width:55px;
+  border-radius:50%;
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:18px;
+}
+
+/* HERO */
+.hero{
+  height:60vh;
+  background:url("hero-bg.jpg") center/cover no-repeat;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+.hero-text h1{
+  font-size:64px;
+  letter-spacing:5px;
+  color:white;
+}
+
+.hero-text p{
+  font-size:18px;
+  color:#ffd700;
+}
+
+/* SECTIONS */
+.section{
+  padding:60px 8%;
+}
+
+.section h2{
+  font-size:34px;
+  margin-bottom:30px;
+}
+
+.dark{
+  background:#111;
+  color:white;
+}
+
+/* BIO */
+.bio-grid{
+  display:grid;
+  grid-template-columns:1fr 2fr;
+  gap:30px;
+}
+
+.bio-img{
+  width:100%;
+  border-radius:16px;
+}
+.bio-img-1{
+  display: none;
+}
+
+.bio-text p{
+  margin-bottom:16px;
+  line-height:1.7;
+}
+
+/* MUSIC */
+.music-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+
+.track-card{
+  background:#222;
+  border-radius:14px;
+  padding:15px;
+  text-align:center;
+}
+
+.track-card img{
+  width:100%;
+  border-radius:10px;
+}
+
+.track-card a{
+  display:inline-block;
+  margin-top:10px;
+  background:#ffd700;
+  padding:8px 16px;
+  border-radius:20px;
+  text-decoration:none;
+  color:black;
+}
+
+/* VIDEOS */
+.video-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+  gap:20px;
+}
+
+iframe{
+  width:100%;
+  aspect-ratio:16/9;
+  border-radius:14px;
+  border:none;
+}
+
+/* CONTACT */
+.contact-box p{
+  font-size:18px;
+  margin-bottom:10px;
+}
+
+/* FOOTER */
+.site-footer{
+  background:#0f0f0f;
+  color:#aaa;
+  text-align:center;
+  padding:18px 12px;
+  font-size:14px;
+}
+
+.site-footer a{
+  color:#f2c300;
+  text-decoration:none;
+  font-weight:500;
+}
+
+.site-footer a:hover{
+  text-decoration:underline;
+}
+
+.divider{
+  margin:0 8px;
+  color:#555;
+}
+
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .bio-grid{
+    grid-template-columns:1fr;
+  }
+
+  .hero-text h1{
+    font-size:42px;
+  }
+  .bio-img{
+    width: 200px;
+   position: relative;
+   display: none;
+  }
+  .bio-img-1{
+    width: 200px;
+    height: 250px;
+    border-radius: 20px;
+    display: flex;
+  }
+  .bio-phone{
+    padding: 10px;
+    padding: 20px 20px;
+    display: flex;
+    gap: 20px;
+    justify-content: space-between;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="top-bar">
+  <img src="img 1.png" class="logo">
+  <nav>
+    <a href="#bio">Bio</a>
+    <a href="#music">Music</a>
+    <a href="#videos">Videos</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <h1>ACHI</h1>
+    <p>Soul • Folk • Jazz • Afro-Gospel</p>
+  </div>
+</section>
+
+<!-- BIO -->
+<section id="bio" class="section">
+  <h2>Biography</h2>
+
+  <div class="bio-grid">
+    <img src="dafine.jpeg" class="bio-img">
+
+    <div class="bio-text">
+      <div class="bio-phone">
+        <img src="dafine.jpeg" class="bio-img-1">
+      <p>
+        In the past, stories were told by our elders using folk music.
+        Through these stories, generations learnt about their culture,
+        history and morals values. This provided purpose and identity.
+      </p>
+      </div>
+      <p>
+        They were taught how to live with one another, for matters 
+        of peace, community and harmony, a concept that has been
+        coined to through the African term “Ubuntu”. With the
+        coming African civilization over the years, this concept has
+        slowly died out, and African societies are more divided.
+      </p>
+      
+      <p>
+        Meet ACHI, a japadhola from the land of Ndaiga in
+        Tororo_Busia Uganda. She uses Luo and Ugandan folk to tell
+        stories of love, redemption and divine purpose. Her music is
+        a blend between folk, jazz, reggae and dancehall. 
+      </p>
+
+      <p>
+        The raw and organic essence of her tone speaks of her tribal
+        roots, innocence encompasses her voice, it stems from an
+        honest concern for people to find purpose and meaning in
+        everything they do. Because purpose unites and restores us to
+        the divine matrix and balance
+      </p>
+
+      <p>
+        She just released a beautiful folk jazz piece called IKOM
+        RWOT and UBANGA on the sound cloud and has featured
+        on several platforms like The UNPAINTED CANVAS, PEARL
+        RHYTHM 2019, SOFAR KAMPALA and many others.
+      </p>
+      <p>
+        “Purpose should prevail over everything that we do for
+        a living. For when we find purpose, we surely begin to
+        live and learn to work together in harmony and Love
+        for the good of the Land. ”
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- MUSIC -->
+<section id="music" class="section dark">
+  <h2>Music</h2>
+
+  <div class="music-grid">
+    <div class="track-card">
+      <img src="influencer.png">
+      <h4>Influencer</h4>
+      <p>Spiritual surrender anthem</p>
+      <a href="#">Listen</a>
+    </div>
+
+    <div class="track-card">
+      <img src="Follow Me.png">
+      <h4>Follow Me</h4>
+      <p>Upbeat gospel-pop testimony</p>
+      <a href="#">Listen</a>
+    </div>
+
+    <div class="track-card">
+      <img src="Ettaka Ejimu.png">
+      <h4>Ettaka Ejimu</h4>
+      <p>Fertile soil & renewal</p>
+      <a href="#">Listen</a>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEOS -->
+<section id="videos" class="section">
+  <h2>Videos</h2>
+
+  <div class="video-grid">
+
+    <!-- YouTube -->
+    <iframe
+      src="https://www.youtube.com/embed/1BO9IbtkMW4"
+      allowfullscreen>
+    </iframe>
+
+    <!-- Facebook -->
+    <iframe
+      src="https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/facebook/videos/10153231379946729/"
+      allowfullscreen>
+    </iframe>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section dark">
+  <h2>Contact & Booking</h2>
+
+  <div class="contact-box">
+    <p><strong>Artist:</strong> ACHI</p>
+    <p><strong>Email:</strong> achimusic@gmail.com</p>
+    <p><strong>Phone:</strong> +256 778 135 792</p>
+    <p><strong>Location:</strong> Uganda</p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <p>
+    © 2025 ACHI. All rights reserved.
+    <span class="divider">|</span>
+    Designed & Developed by 
+    <a href="https://yourwebsite.com" target="_blank">Ryan Slick</a>
+  </p>
+</footer>
+
+
+</body>
+</html>

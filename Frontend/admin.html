@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ACHI Admin | Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="icon" type="image" style="border-radius: 50px;" href="logo.png">
+  <style>
+    body { margin: 0; font-family: 'Montserrat', sans-serif; background: linear-gradient(to bottom, #1a0033, #000033); color: white; min-height: 100vh; padding-bottom: 50px; }
+    header { background: linear-gradient(to top, purple, rgb(62, 7, 114)); padding: 15px 40px; display: flex; justify-content: space-between; border-bottom: 2px solid yellow; }
+    .container { max-width: 900px; margin: auto; padding: 20px; }
+    
+    /* Form Styles */
+    .admin-card { background: rgba(255, 255, 255, 0.05); padding: 30px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.1); margin-bottom: 40px; }
+    h2 { color: yellow; text-transform: uppercase; margin-top: 0; }
+    input, textarea { width: 100%; padding: 12px; margin: 10px 0; background: #0a0a0a; border: 1px solid #444; border-radius: 8px; color: white; box-sizing: border-box; }
+    button.save-btn { width: 100%; padding: 15px; background: yellow; color: black; font-weight: 900; border: none; border-radius: 8px; cursor: pointer; }
+
+    /* List Styles */
+    .song-list-item { display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.1); padding: 15px; border-radius: 10px; margin-bottom: 10px; border-left: 5px solid yellow; }
+    .delete-btn { background: #ff4444; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+    .delete-btn:hover { background: red; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div style="font-weight:900; color:yellow;">ACHI ADMIN PANEL</div>
+  <nav>
+      <a href="music.html" style="color:white; text-decoration:none; margin-right:15px;">View Site</a>
+      <a href="#" onclick="logout()" style="color:red; text-decoration:none;">Logout</a>
+  </nav>
+</header>
+
+<div class="container">
+  <div class="admin-card">
+    <h2>Add New Song</h2>
+    <form id="songForm">
+      <input type="text" id="title" placeholder="Song Title" required>
+      <input type="text" id="file" placeholder="Audio Filename (e.g. song.mp3)" required>
+      <input type="text" id="cover" placeholder="Cover Image (e.g. cover.png)" required>
+      <textarea id="desc" placeholder="Description"></textarea>
+      
+      <div style="display: flex; gap: 10px;">
+        <input type="number" id="priceUGX" placeholder="Local Price (UGX) e.g. 2000" style="flex:1;">
+        <input type="text" id="bandcampLink" placeholder="Paste Bandcamp Song Link Here" style="flex:2;">
+      </div>
+
+      <button type="submit" class="save-btn">Upload Song</button>
+    </form>
+  </div>
+
+  <div class="admin-card">
+    <h2>Manage Library</h2>
+    <div id="manageList">Loading songs...</div>
+  </div>
+</div>
+
+<script>
+  // 1. CHECK LOGIN STATUS
+  const adminPass = sessionStorage.getItem('admin_key');
+  if (!adminPass) { window.location.href = 'adminlogin.html'; }
+
+  const API_URL = 'http://localhost:5000/api/songs';
+
+  function logout() {
+      sessionStorage.removeItem('admin_key');
+      window.location.href = 'adminlogin.html';
+  }
+
+  // 2. Fetch and Display Songs
+  async function loadManageList() {
+    try {
+      const res = await fetch(API_URL);
+      const songs = await res.json();
+      const listDiv = document.getElementById('manageList');
+      listDiv.innerHTML = '';
+
+      songs.forEach(song => {
+        const item = document.createElement('div');
+        item.className = 'song-list-item';
+        item.innerHTML = `
+          <div>
+            <strong>${song.title}</strong><br>
+            <small style="color: #aaa;">${song.file}</small><br>
+            <small style="color: yellow;">UGX ${song.priceUGX || 2000}</small>
+          </div>
+          <button class="delete-btn" onclick="deleteSong('${song._id}')">Delete</button>
+        `;
+        listDiv.appendChild(item);
+      });
+    } catch (err) { console.error(err); }
+  }
+
+  // 3. Add New Song
+  document.getElementById('songForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    // --- THIS IS THE FIXED PART ---
+    const songData = {
+      title: document.getElementById('title').value,
+      file: document.getElementById('file').value,
+      cover: document.getElementById('cover').value,
+      desc: document.getElementById('desc').value,
+      priceUGX: document.getElementById('priceUGX').value || 2000,
+      
+      // We now look for 'bandcampLink', not 'intlLink'
+      bandcampLink: document.getElementById('bandcampLink').value 
+    };
+    // -----------------------------
+
+    const res = await fetch(`${API_URL}/add`, {
+      method: 'POST',
+      headers: { 
+        'Content-Type': 'application/json',
+        'admin-password': adminPass 
+      },
+      body: JSON.stringify(songData)
+    });
+
+    if (res.ok) {
+      alert("Song added!");
+      document.getElementById('songForm').reset();
+      loadManageList();
+    } else {
+      const errorData = await res.json();
+      alert("Error: " + errorData.message);
+    }
+  });
+
+  // 4. Delete Song
+  async function deleteSong(id) {
+    if (confirm("Are you sure you want to delete this song?")) {
+        try {
+            const response = await fetch(`${API_URL}/${id}`, {
+                method: 'DELETE',
+                headers: { 'admin-password': adminPass }
+            });
+            if (response.ok) { loadManageList(); } 
+            else { alert("Failed to delete."); }
+        } catch (error) { console.error("Error:", error); }
+    }
+  }
+
+  loadManageList(); 
+</script>
+</body>
+</html>

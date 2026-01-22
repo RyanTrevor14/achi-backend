@@ -1,0 +1,335 @@
+Steps taken in the creation of achi website.
+Step 1 Creating front-end.
+This was done with basic html and css
+Home page was fully buit on css and html
+Music page and Video page combined Javascript for music and video control
+Step 2 back-end
+Node.js
+MongoDb
+Node.js
+Phase 1
+Create a new folder next to your frontend folder called achi-backend.
+Open that folder in VS Code.
+Open the terminal and run these commands one by one:
+	npm init -y (It initializes a new Node. js project. It updates all dependencies of a Node. js project.)
+	npm install express mongoose cors dotenv nodemon (It downloads and installs several essential packages that provide a foundation for building a robust, full-stack web application and improving the development workflow)
+Phase 2
+Create these folders and files inside achi-backend to keep things organized
+	achi-backend/
+??? models/
+?   ??? Song.js         <-- Defines what a "Song" looks like
+?   ??? Video.js        <-- Defines what a "Video" looks like
+??? routes/
+?   ??? songs.js        <-- The API links for music
+?   ??? videos.js       <-- The API links for videos
+??? .env                <-- Stores your passwords (secret!)
+??? server.js           <-- The Brain
+
+Phase 3 
+The code
+1. The Database Model (models/Song.js)
+This tells MongoDB what format your song data should have. notice I used the exact fields from your music.html.
+const mongoose = require('mongoose');
+
+const SongSchema = new mongoose.Schema({
+  title: String,    // e.g. "Influencer"
+  file: String,     // e.g. "Influencer.mp3"
+  cover: String,    // e.g. "influencer.png"
+  desc: String,     // e.g. "An anthem of spiritual surrender..."
+  price: Number     // e.g. 2000 (UGX) - Added for future sales
+});
+
+module.exports = mongoose.model('Song', SongSchema);
+
+2. The API Route (routes/songs.js)
+This creates the link http://localhost:5000/api/songs that your frontend will "call" to get the list.
+const express = require('express');
+const router = express.Router();
+const Song = require('../models/Song');
+
+// GET all songs
+router.get('/', async (req, res) => {
+  try {
+    const songs = await Song.find(); // Fetch everything from MongoDB
+    res.json(songs);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
+// POST a new song (For you to add music later)
+router.post('/', async (req, res) => {
+  const song = new Song({
+    title: req.body.title,
+    file: req.body.file,
+    cover: req.body.cover,
+    desc: req.body.desc,
+    price: req.body.price
+  });
+
+  try {
+    const newSong = await song.save();
+    res.status(201).json(newSong);
+  } catch (err) {
+    res.status(400).json({ message: err.message });
+  }
+});
+
+module.exports = router;
+3. The Server (server.js)
+This the brain of the back-end that connects everything together.
+require('dotenv').config();
+const express = require('express');
+const cors = require('cors');
+const mongoose = require('mongoose');
+const connectDB = require("./config/db");
+
+const app = express();
+
+// 1. Connect to Database
+connectDB();
+
+// 2. Middleware
+app.use(cors()); 
+app.use(express.json());
+
+// 3. Routes
+const songsRoute = require('./routes/songs');
+app.use('/api/songs', songsRoute);
+
+// 4. Start Server
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => console.log(`?? Server running on port ${PORT}`));
+
+
+4. The Secrets (.env)
+Create a file named .env and paste this inside. (You will need to create a free account on MongoDB Atlas to get your real URI, or use a local one).
+PORT=5000
+MONGO_URI=mongodb://localhost:27017/achi_database
+Phase 4: Connecting Frontend to Backend
+Now, go back to your music.html. We need to delete the hardcoded list and fetch it from your new server.
+let songs = [//hardcoded list of songs]; // Empty list to start.
+
+// Function to fetch data from your new Backend
+async function fetchSongs() {
+  try {
+    // 1. Ask the backend for data
+    const response = await fetch('http://localhost:5000/api/songs');
+    
+    // 2. Convert answer to JSON
+    songs = await response.json(); 
+    
+    // 3. Build the list on the screen
+    loadSong(0); 
+    renderSongList(); // We moved the list building code into a function
+    
+  } catch (error) {
+    console.error("Error fetching songs:", error);
+  }
+}
+
+// Call this when page loads
+fetchSongs();
+
+function renderSongList() {
+    const list = document.getElementById("songList");
+    list.innerHTML = ""; // Clear 
+    });
+} current list
+    
+    songs.forEach((song, index) => {
+        const div = document.createElement("div");
+        div.className = "song-item";
+        div.innerHTML = `
+            <img src="${song.cover}">
+            <div class="song-meta">
+            <strong>${song.title}</strong>
+            <div class="song-time">--:--</div>
+            </div>
+        `;
+        div.onclick = () => loadSong(index, true);
+        list.appendChild(div);
+
+
+
+
+
+Step3 
+Phase 1: Start your MongoDB Service
+Before your code can connect, the database must be running on your computer.
+* Windows: Open "Services," find MongoDB, and click Start. (Or run mongod in a terminal).
+* Mac: Run brew services start mongodb-community
+
+Phase 2: Create your Database Connection (config/db.js)
+Inside your achi-backend folder, create a folder named config and a file named db.js. This keeps your connection code clean and separate.
+const mongoose = require('mongoose');
+
+const connectDB = async () => {
+  try {
+    // This connects to a database named 'achi_music' on your computer
+    const conn = await mongoose.connect('mongodb://127.0.0.1:27017/achi_music');
+    console.log(`? MongoDB Connected: ${conn.connection.host}`);
+  } catch (error) {
+    console.error(`? Error: ${error.message}`);
+    process.exit(1); // Stop the server if the database fails
+  }
+};
+
+module.exports = connectDB;
+Phase 3: Tell your Server to use the Database
+Now, open your server.js (or index.js) and call that function.
+const express = require("express");
+const connectDB = require("./config/db");
+require("dotenv").config();
+
+const app = express();
+
+// Connect to Database
+connectDB();
+
+app.use(express.json());
+
+// ... rest of your code
+Phase 4: Create the "Song" Model (models/Song.js)
+Since your music.html uses specific data (Title, File, Cover, Description), we must tell MongoDB to expect those exact things.
+const mongoose = require('mongoose');
+
+const songSchema = new mongoose.Schema({
+  title: { type: String, required: true },
+  file: String,
+  cover: String,
+  desc: String,
+  category: String // e.g., "Folk", "Jazz"
+});
+
+module.exports = mongoose.model('Song', songSchema);
+Phase 5 is the most important part because it's where you actually fill your "warehouse" (the database) with the information that will show up on your website. Without this, your website will be empty.
+Since you've installed MongoDB, here is how you perform Step 5 in two different ways.
+
+Method A: The Professional Way (Using Postman)
+Since you are a developer, this is the best way to learn. You use an app called Postman to "send" data to your backend, which then saves it to MongoDB.
+1. Open Postman (or download it at postman.com).
+2. Set Request Type: Change "GET" to POST.
+3. Enter URL: http://localhost:5000/api/songs/add.
+4. Set the Body: Click the Body tab ? Select raw ? Select JSON from the dropdown.
+5. Paste your Song Data: 
+JSON
+{
+  "title": "Dakuna",
+  "file": "Dakuna.mp3",
+  "cover": "Dakuna.png",
+  "desc": "A vibrant gospel-pop testimony of faith.",
+  "category": "Gospel/Folk"
+   }
+6. Click Send: If your backend is running, you will see a message saying "Song saved to Database!"
+
+Method B: The Visual Way (Using MongoDB Compass)
+This is much easier for beginners because it feels like using a simple folder system on your computer.
+1. Open MongoDB Compass: This is the app that comes with your MongoDB installation.
+2. Connect: Click the green Connect button (it should say localhost:27017 by default).
+3. Create Database:
+o Click Create Database.
+o Database Name: achi_music.
+o Collection Name: songs.
+4. Insert Data:
+o Click into your songs collection.
+o Click the Add Data button ? Insert Document.
+o Click the {} icon to switch to JSON mode.
+o Paste the song details 
+JSON
+{
+  "title": "Dakuna",
+  "file": "Dakuna.mp3",
+  "cover": "Dakuna.png",
+  "desc": "A vibrant gospel-pop testimony of faith.",
+  "category": "Gospel/Folk"
+}
+o Click Insert.
+
+Why this step is so powerful
+Once you have done this for all your songs (Dakuna, Influencer, Tunda, etc.), your music.html file no longer needs to have a long list of songs inside it.
+Instead, the Frontend asks the Backend: "Give me all the songs in the database." The Backend looks at MongoDB, sees everything you added in Phase 5, and sends it back to the screen.
+How it works behind the scenes:
+1. The Database: Holds the "truth" (The titles, the prices, the file names).
+2. The Model: Tells the database exactly how to organize those pieces of information.
+3. The Route: Is the door that opens when you click "Save" or "Fetch."
+
+Your Next Move:
+Now that you have data in your database, the very last thing you need to do is "Fetch" it.
+1. Fetch code. This is the final piece of the puzzle that connects your beautiful frontend to your new MongoDB database.
+Update music.html (The Frontend)
+Open your music.html file. 
+We are going to replace the hardcoded const songs = [...] list with a function that asks your server for the data.
+Locate your <script> tag and replace the song list with this:
+let songs = []; // We start with an empty list
+
+// This function goes to your backend to get the real data
+async function loadSongsFromBackend() {
+  try {
+    // Make sure your backend server is running on port 5000!
+    const response = await fetch('http://localhost:5000/api/songs');
+    songs = await response.json();
+
+    if (songs.length > 0) {
+      // 1. Load the first song into the player
+      loadSong(0); 
+      // 2. Clear the old list and build the new one from the DB
+      renderSongList(); 
+    }
+  } catch (error) {
+    console.error("Could not connect to the backend:", error);
+    // Optional: show a message to the user that the server is offline
+  }
+}
+
+function renderSongList() {
+  const list = document.getElementById("songList");
+  list.innerHTML = ""; // Clear the "loading" text or old items
+
+  songs.forEach((song, index) => {
+    const div = document.createElement("div");
+    div.className = "song-item";
+    div.innerHTML = `
+      <img src="${song.cover}">
+      <div class="song-meta">
+        <strong>${song.title}</strong>
+        <div>?</div>
+      </div>
+    `;
+    div.onclick = () => loadSong(index, true);
+    list.appendChild(div);
+  });
+}
+
+// Call the function when the page opens
+loadSongsFromBackend();
+2. Verify your Backend Route (routes/songs.js)
+To make the code above work, your backend must have a "GET" route that sends the data back. Ensure your routes/songs.js looks like this:
+const express = require('express');
+const router = express.Router();
+const Song = require('../models/Song');
+
+// The "Door" that the frontend knocks on
+router.get('/', async (req, res) => {
+  try {
+    const allSongs = await Song.find(); // Pulls everything from MongoDB
+    res.json(allSongs); // Sends it back to the frontend as a list
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
+module.exports = router;
+3. The "Big Test"
+1. Start MongoDB: Ensure the database service is running.
+2. Start Backend: In your achi-backend folder, run node server.js. (You should see "MongoDB Connected").
+3. Check Data: Open MongoDB Compass and make sure you have at least one song document in the songs collection.
+4. Open Website: Open music.html in your browser.
+What should happen: The page will load, it will silently talk to your Node.js server, and your music list will appear automatically based on what you typed into the database!
+
+Important: Handling "CORS"
+If your console says "Blocked by CORS policy," make sure you have these lines in your server.js:
+const cors = require('cors');
+app.use(cors()); // This allows your frontend to talk to your backend
+
+

@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Achi</title>
+  <link rel="icon" type="image" style="border-radius: 50px;" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+    *{
+      margin: 0px;
+      padding: 0px;
+      margin-bottom: 0px;
+    }
+
+    header{
+      background: linear-gradient(to top, purple, rgb(62, 7, 114)) ;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+  .menu-toggle {
+    display: flex;
+    font-size: 40px;
+    color: yellow;
+    cursor: pointer;
+  }
+
+    .intro{
+      text-align: center;
+      background: linear-gradient(to right, rgb(255, 136, 0), rgb(255, 208, 0), yellow, rgb(238, 255, 4));
+      padding: 30px;
+    }
+    nav{
+    text-align: center;
+}
+
+nav{
+  position: sticky;
+  top: 0px;
+  z-index: 1000;
+}
+nav ul{
+    list-style-type: none;
+    background: linear-gradient(to bottom, purple, rgb(6, 6, 99)) ;
+    padding: 0PX;
+    margin: 0PX;
+    overflow: hidden;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+}
+nav a{
+    color: white;
+    text-decoration: none;
+    padding: 10px;
+    display: block;
+    text-align: center;
+    font-size: 20px;
+    margin-left: 10px;
+    margin-right: 5px;
+}
+nav a:hover{
+    background: linear-gradient(to top, rgb(255, 136, 0), rgb(255, 230, 0), yellow, rgb(238, 255, 4));
+    color: black;
+}
+nav li{
+    float: left;
+}
+
+main{
+  background: linear-gradient(to right, rgb(255, 136, 0), rgb(255, 208, 0), yellow, rgb(238, 255, 4));
+  align-items: center;
+  font-family: 'Montserrat', sans-serif;
+}
+.menta{
+      background: rgba(241, 205, 41, 0.486);
+      padding: 20px;
+      border-radius: 20px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      width: 80%;
+}
+.influencer{
+  background: rgba(241, 205, 41, 0.486);
+  padding: 20px;
+  border-radius: 20px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  width: 80%;
+  padding: 20px 20px;
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+  
+
+}
+.mini-player {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  width: 100%;
+  max-width: 450px; /* Limits width on desktop */
+  font-family: Arial, sans-serif;
+  gap: 15px;
+}
+
+.play-box {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  font-size: 24px;
+}
+
+.player-content {
+  flex-grow: 1;
+}
+
+.track-meta {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.track-name { font-weight: bold; color: #333; }
+.time-display { color: #888; }
+
+.bottom-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mini-progress-bg {
+  flex-grow: 1;
+  height: 6px;
+  background: #eee;
+  border: 1px solid #ddd;
+  border-radius: 2px;
+  cursor: pointer;
+  position: relative;
+}
+
+.mini-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: #f2c300; /* Use your brand yellow here */
+}
+
+.skip-btns {
+  display: flex;
+  gap: 8px;
+  font-size: 18px;
+  cursor: pointer;
+}
+.section h2{
+  font-size:34px;
+  margin-bottom:30px;
+}
+.bio-grid{
+  background: rgba(241, 205, 41, 0.486);
+  padding: 20px;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  width: 80%;
+  display:grid;
+  grid-template-columns:1fr 2fr;
+  gap:30px;
+  padding: 20px;
+  margin: 20px;
+}
+
+.bio-img{
+  width:100%;
+  border-radius:16px;
+}
+.bio-img-1{
+  display: none;
+}
+.bio-text p{
+  margin-bottom:16px;
+  line-height:1.7;
+}
+@media(max-width:900px){
+  .bio-grid{
+    grid-template-columns:1fr;
+  }
+
+  .hero-text h1{
+    font-size:42px;
+  }
+  .bio-img{
+    width: 200px;
+   position: relative;
+   display: none;
+  }
+  .bio-img-1{
+    width: 200px;
+    height: 250px;
+    border-radius: 20px;
+    display: flex;
+  }
+  .bio-phone{
+    padding: 10px;
+    padding: 20px 20px;
+    display: flex;
+    gap: 20px;
+    justify-content: space-between;
+  }
+}
+.dark{
+  background:#050035;
+  color:white;
+  text-align: center;
+}
+.follow{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:18px;
+  padding-bottom: 30px;
+}
+
+.follow a{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  text-decoration:none;
+  color:#fff;
+  font-size:15px;
+  opacity:0.85;
+  transition:opacity .2s, transform .2s;
+}
+
+.follow a:hover{
+  opacity:1;
+  transform:translateY(-2px);
+}
+
+.follow img{
+  width:22px;
+  height:22px;
+}
+
+/* Mobile tweak */
+@media(max-width:600px){
+  .follow{
+    gap:14px;
+  }
+
+  .follow span{
+    font-size:14px;
+  }
+}
+
+
+/* CONTACT */
+.contact-box p{
+  margin: 20px;
+}
+.site-footer{
+  background:#0f0f0f;
+  color:#aaa;
+  text-align:center;
+  padding:18px 12px;
+  font-size:14px;
+}
+
+.site-footer a{
+  color:#f2c300;
+  text-decoration:none;
+  font-weight:500;
+}
+
+.site-footer a:hover{
+  text-decoration:underline;
+}
+
+.divider{
+  margin:0 8px;
+  color:#555;
+}
+
+  </style>
+
+</head>
+<body>
+  <header>
+  <img src="logo.png" style="width: 60px; border-radius: 50px;">
+  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+  </header>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="music.html">Music</a></li>
+      <li><a href="videos.html">Videos</a></li>
+      <li><a href="#bio">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="intro">
+    <img src="logo.png" alt="" style="width: 150px; border-radius: 100px;">
+    <h1 style="font-family: 'Lora', serif;">ACHI</h1>
+    <h2>METANOYA</h2>
+  </div>
+
+  <main>
+    <center><div class="menta">
+        <p>Achiro Daphine is the founder of METANOYA. A multifaceted visionary seamlessly bridging science, civil engineering, and storytelling, her unwavering commitment to exploring the human condition through diverse mediums is the driving force behind this profound impact</p>
+
+    </div></center><br><br>
+
+    <section id="latest">
+      <center>
+        <h2 style="text-align: center;">Latest Release</h2><br>      
+      </center>
+      <center>
+      <section class="influencer">
+        <div class="influencer_cover">
+          <h4>INFLUENCER</h4><br>
+          <img src="influencer.png" alt="" style="width: 100px;">
+        </div>
+        <div class="abt_song">
+          <p style="text-align: left;">
+            "Influencer" is an anthem of spiritual surrender.
+            It celebrates the idea that true purpose and direction come from Elohim.
+            The song is intended to inspire listeners to look past worldly influences and find their "Standard" in divine principles.
+            <div class="mini-player">
+  <div class="play-box" onclick="togglePlay()">
+    <span id="playIcon">▶</span>
+  </div>
+
+  <div class="player-content">
+    <div class="track-meta">
+      <span class="track-name">Influencer</span>
+      <span class="time-display"><span id="current">00:00</span> / <span id="duration">3:15</span></span>
+    </div>
+    
+    <div class="bottom-row">
+      <div class="mini-progress-bg" onclick="seek(event)">
+        <div class="mini-progress-fill" id="fill"></div>
+      </div>
+      
+      <div class="skip-btns">
+        <a href="#" style="text-decoration: none; color: black;">Buy Track</a>
+      </div>
+    </div>
+  </div>
+          </p>
+        </div>
+      </section>
+      </center>
+      
+
+  <audio id="audioSource" src="Influencer.mp3"></audio>
+</div>
+      
+    </section><br>
+    <section id="bio" class="section">
+      <center>
+        <h2>Biography</h2>
+  <div class="bio-grid">
+    <img src="dafine.jpeg" class="bio-img">
+
+    <div class="bio-text">
+      <div class="bio-phone">
+        <img src="dafine.jpeg" class="bio-img-1">
+      <p>
+        In the past, stories were told by our elders using folk music.
+        Through these stories, generations learnt about their culture,
+        history and morals values. This provided purpose and identity.
+      </p>
+      </div>
+      <p>
+        They were taught how to live with one another, for matters 
+        of peace, community and harmony, a concept that has been
+        coined to through the African term “Ubuntu”. With the
+        coming African civilization over the years, this concept has
+        slowly died out, and African societies are more divided.
+      </p>
+      
+      <p>
+        Meet ACHI, a japadhola from the land of Ndaiga in
+        Tororo_Busia Uganda. She uses Luo and Ugandan folk to tell
+        stories of love, redemption and divine purpose. Her music is
+        a blend between folk, jazz, reggae and dancehall. 
+      </p>
+
+      <p>
+        The raw and organic essence of her tone speaks of her tribal
+        roots, innocence encompasses her voice, it stems from an
+        honest concern for people to find purpose and meaning in
+        everything they do. Because purpose unites and restores us to
+        the divine matrix and balance
+      </p>
+
+      <p>
+        She just released a beautiful folk jazz piece called IKOM
+        RWOT and UBANGA on the sound cloud and has featured
+        on several platforms like The UNPAINTED CANVAS, PEARL
+        RHYTHM 2019, SOFAR KAMPALA and many others.
+      </p>
+      <p>
+        “Purpose should prevail over everything that we do for
+        a living. For when we find purpose, we surely begin to
+        live and learn to work together in harmony and Love
+        for the good of the Land. ”
+      </p>
+      <h3>Performed on platforms inclusive of</h3>
+      <ul style="text-align: left;">
+        <li>Pearl Rhythm Uganda (Stage coach finalist 2019) </li>
+        <li>Unpainted Canvas</li>
+        <li>Akadope Ug </li>
+        <li>Sofar sounds</li>
+        <li>Blankets and Wines with the roots warriors </li>
+        <li>Roast and rhymes with the roots warriors </li>
+      </ul><br>
+      <h3>Worked with bands like</h3>
+      <ul style="text-align: left;">
+        <li>Blood brothers (reggae outfit)</li>
+        <li>Fusion illusion (jazz outfit) </li>
+        <li>Roots warriors (reggae outfit)</li>
+        <li>Metanoia band (Folk Jazz outfit) </li>
+      </ul>
+    </div>
+  </div>
+</section>
+</center>
+
+<section id="contact" class="section dark">
+  <h2 style="margin: 20px; text-align: center;">Contact & Booking</h2>
+
+  <div class="contact-box">
+    <p><strong>Artist:</strong> ACHI</p>
+    <p><strong>Email: </strong><a href="mailto:achydaphinar@gmail.com" style="text-decoration:  none; color: white;">achydaphinar@gmail.com</a></p>
+    <p><strong>Chat on Whatsapp: </strong> <a href="https://wa.me/256777181219"  style="text-decoration:  none; color: white;">+256 777181219</a></p>
+    <p><strong>Location:</strong> Uganda</p>
+  </div>
+  <center><h2 style="margin: 20px; text-align: center;">Please Follows us on;</h2></center>
+  <div class="follow">
+
+  <a href="https://youtube.com/@achiofficial" target="_blank" aria-label="YouTube">
+    <img src="youtube_3938037.png">
+    <span>@achiofficial</span>
+  </a>
+
+  <a href="https://facebook.com/achiofficial" target="_blank" aria-label="Facebook">
+    <img src="facebook_889102.png">
+    <span>@achiofficial</span>
+  </a>
+
+  <a href="https://x.com/achiofficial" target="_blank" aria-label="X">
+    <img src="letter-x_12654263.png">
+    <span>@achiofficial</span>
+  </a>
+
+  <a href="https://instagram.com/achiofficial" target="_blank" aria-label="Instagram">
+    <img src="social_15707749.png">
+    <span>@achiofficial</span>
+  </a>
+
+  <a href="https://soundcloud.com/achi" target="_blank" aria-label="SoundCloud">
+    <img src="soundcloud_2504939.png">
+    <span>@achi</span>
+  </a>
+</div>
+
+</section>
+
+  </main>
+  <footer class="site-footer">
+  <p>
+    © 2025 ACHI. All rights reserved.
+    <span class="divider">|</span>
+    Designed & Developed by 
+    <a href="" target="_blank">Slick Webs</a>
+  </p>
+</footer>
+
+  
+</body>
+
+<script>
+  function toggleMenu() {
+  const navbar = document.querySelector('nav ul')
+  navbar.style.display = 'flex'
+}
+const audio = document.getElementById('audioSource');
+const fill = document.getElementById('fill');
+const currentTxt = document.getElementById('current');
+const durationTxt = document.getElementById('duration');
+
+function togglePlay() {
+  const icon = document.getElementById('playIcon');
+  if (audio.paused) {
+    audio.play();
+    icon.innerHTML = "⏸";
+  } else {
+    audio.pause();
+    icon.innerHTML = "▶";
+  }
+}
+
+audio.ontimeupdate = () => {
+  // Update Bar
+  const pct = (audio.currentTime / audio.duration) * 100;
+  fill.style.width = pct + "%";
+  
+  // Update Time Text
+  currentTxt.innerText = formatTime(audio.currentTime);
+  if (audio.duration) durationTxt.innerText = formatTime(audio.duration);
+};
+
+function formatTime(seconds) {
+  let min = Math.floor(seconds / 60);
+  let sec = Math.floor(seconds % 60);
+  return `${min}:${sec < 10 ? '0' + sec : sec}`;
+}
+
+function seek(e) {
+  const width = e.currentTarget.clientWidth;
+  const clickX = e.offsetX;
+  audio.currentTime = (clickX / width) * audio.duration;
+}
+
+</script>
+</html>
