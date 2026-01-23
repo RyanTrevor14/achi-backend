@@ -4,7 +4,9 @@ const cors = require('cors');
 const mongoose = require('mongoose');
 
 const app = express();
-app.use(cors());
+app.use(cors({
+    origin: 'https://achimusic.netlify.app'
+}));
 app.use(express.json());
 
 // 1. Database Schema (The Blueprint)
