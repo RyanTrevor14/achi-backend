@@ -16,7 +16,7 @@ const SongSchema = new mongoose.Schema({
   priceUGX: Number,
   bandcampLink: String
 });
-const Song = mongoose.model('Song', SongSchema);
+const Song = mongoose.model('Song', SongSchema, 'songs');
 
 // 2. Database Connection
 mongoose.connect(process.env.MONGO_URI)
