@@ -126,7 +126,7 @@ const MY_WHATSAPP = "256777181219";
 
 async function loadSongsFromBackend() {
   try {
-    const response = await fetch('http://localhost:5000/api/songs');
+    const response = await fetch('https://achi-music.onrender.com/api/songs');
     songs = await response.json();
 
     if (songs.length > 0) {
