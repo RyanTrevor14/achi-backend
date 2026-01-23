@@ -61,7 +61,7 @@
   const adminPass = sessionStorage.getItem('admin_key');
   if (!adminPass) { window.location.href = 'adminlogin.html'; }
 
-  const API_URL = 'http://localhost:5000/api/songs';
+  const API_URL = 'https://achi-music.onrender.com/api/songs';
 
   function logout() {
       sessionStorage.removeItem('admin_key');
